@@ -11,7 +11,7 @@ const TOGGLES = [
   { id: 'security', label: 'Security alerts',          desc: 'Logins from new devices' },
 ];
 
-function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
+function Toggle({ checked, onChange, 'aria-label': ariaLabel }: { checked: boolean; onChange: () => void; 'aria-label': string }) {
   return (
     <button
       onClick={onChange}
@@ -20,6 +20,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void 
       }`}
       role="switch"
       aria-checked={checked}
+      aria-label={ariaLabel}
     >
       <span
         className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white shadow transition-transform duration-300 ${
@@ -53,7 +54,7 @@ export default function NotificationToggles() {
               <p className="text-sm font-medium text-white">{label}</p>
               <p className="text-xs text-slate-500 mt-0.5">{desc}</p>
             </div>
-            <Toggle checked={!!states[id]} onChange={() => toggle(id)} />
+            <Toggle checked={!!states[id]} onChange={() => toggle(id)} aria-label={label} />
           </div>
         ))}
       </div>

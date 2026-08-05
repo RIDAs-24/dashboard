@@ -48,14 +48,14 @@ export default function UserRow({ user, index }: Props) {
 
       {/* Actions */}
       <td className="py-3 px-4">
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-          <Button size="sm" variant="ghost" onClick={() => addToast(`Viewing ${user.name}`, 'info')}>
+        <div className="flex items-center gap-1 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
+          <Button size="sm" variant="ghost" onClick={() => addToast(`Viewing ${user.name}`, 'info')} aria-label={`View ${user.name}`}>
             <Eye className="w-3.5 h-3.5" />
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => addToast(`Editing ${user.name}`, 'info')}>
+          <Button size="sm" variant="ghost" onClick={() => addToast(`Editing ${user.name}`, 'info')} aria-label={`Edit ${user.name}`}>
             <Pencil className="w-3.5 h-3.5" />
           </Button>
-          <Button size="sm" variant="danger" onClick={() => addToast(`Deleted ${user.name}`, 'error')}>
+          <Button size="sm" variant="danger" onClick={() => addToast(`Deleted ${user.name}`, 'error')} aria-label={`Delete ${user.name}`}>
             <Trash2 className="w-3.5 h-3.5" />
           </Button>
         </div>

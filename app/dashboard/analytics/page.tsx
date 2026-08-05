@@ -1,11 +1,19 @@
-import DashboardShell from '@/components/layout/DashboardShell';
-import RevenueChart from '@/components/analytics/RevenueChart';
-import ActivityChart from '@/components/analytics/ActivityChart';
-import DistributionChart from '@/components/analytics/DistributionChart';
+
+import dynamic from 'next/dynamic';
+import { Loader2 } from 'lucide-react';
+
+const ChartSkeleton = () => (
+  <div className="w-full h-full min-h-[300px] flex items-center justify-center bg-white/5 animate-pulse rounded-2xl border border-white/10">
+    <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
+  </div>
+);
+
+const RevenueChart = dynamic(() => import('@/components/analytics/RevenueChart'), { ssr: false, loading: () => <ChartSkeleton /> });
+const ActivityChart = dynamic(() => import('@/components/analytics/ActivityChart'), { ssr: false, loading: () => <ChartSkeleton /> });
+const DistributionChart = dynamic(() => import('@/components/analytics/DistributionChart'), { ssr: false, loading: () => <ChartSkeleton /> });
 
 export default function AnalyticsPage() {
   return (
-    <DashboardShell title="Analytics">
       <div className="space-y-6">
         <p className="text-sm text-slate-400">
           Deep-dive charts across revenue, activity, and user distribution.
@@ -21,7 +29,6 @@ export default function AnalyticsPage() {
             <DistributionChart />
           </div>
         </div>
-      </div>
-    </DashboardShell>
+    </div>
   );
 }

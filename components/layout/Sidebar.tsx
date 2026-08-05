@@ -23,7 +23,7 @@ const NAV_ITEMS = [
   { href: '/dashboard/settings', icon: Settings,        label: 'Settings'  },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ onClose }: { onClose?: () => void }) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
 
@@ -31,7 +31,7 @@ export default function Sidebar() {
     <motion.aside
       animate={{ width: collapsed ? 72 : 240 }}
       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-      className="relative flex flex-col h-screen bg-[#0a0a0f] border-r border-white/8 shrink-0 overflow-hidden z-20"
+      className="relative flex flex-col h-full bg-[#0a0a0f] border-r border-white/8 shrink-0 overflow-hidden z-20 w-[240px] lg:w-auto"
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-white/8">
@@ -58,7 +58,7 @@ export default function Sidebar() {
         {NAV_ITEMS.map(({ href, icon: Icon, label }) => {
           const active = pathname === href;
           return (
-            <Link key={href} href={href}>
+            <Link key={href} href={href} onClick={onClose}>
               <motion.div
                 whileHover={{ x: collapsed ? 0 : 4 }}
                 whileTap={{ scale: 0.97 }}
@@ -99,7 +99,7 @@ export default function Sidebar() {
       <div className="px-2 pb-4 border-t border-white/8 pt-4">
         <button
           onClick={() => setCollapsed((c) => !c)}
-          className="flex items-center justify-center w-full py-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+          className="hidden lg:flex items-center justify-center w-full py-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {collapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}

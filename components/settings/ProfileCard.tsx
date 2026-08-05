@@ -31,12 +31,13 @@ export default function ProfileCard() {
       {/* Fields */}
       <div className="space-y-3">
         {[
-          { label: 'Display Name', value: name, setter: setName },
-          { label: 'Email Address', value: email, setter: setEmail },
-        ].map(({ label, value, setter }) => (
-          <div key={label}>
-            <label className="text-xs text-slate-500 font-medium block mb-1">{label}</label>
+          { id: 'display-name', label: 'Display Name', value: name, setter: setName },
+          { id: 'email-address', label: 'Email Address', value: email, setter: setEmail },
+        ].map(({ id, label, value, setter }) => (
+          <div key={id}>
+            <label htmlFor={id} className="text-xs text-slate-500 font-medium block mb-1">{label}</label>
             <input
+              id={id}
               value={value}
               onChange={(e) => setter(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50 transition-all"
