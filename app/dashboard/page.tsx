@@ -9,9 +9,9 @@ const ChartSkeleton = () => (
   </div>
 );
 
-const RevenueChart = dynamic(() => import('@/components/analytics/RevenueChart'), { ssr: false, loading: () => <ChartSkeleton /> });
-const ActivityChart = dynamic(() => import('@/components/analytics/ActivityChart'), { ssr: false, loading: () => <ChartSkeleton /> });
-const DistributionChart = dynamic(() => import('@/components/analytics/DistributionChart'), { ssr: false, loading: () => <ChartSkeleton /> });
+const RevenueChart = dynamic(() => import('@/components/analytics/RevenueChart'), { loading: () => <ChartSkeleton /> });
+const ActivityChart = dynamic(() => import('@/components/analytics/ActivityChart'), { loading: () => <ChartSkeleton /> });
+const DistributionChart = dynamic(() => import('@/components/analytics/DistributionChart'), { loading: () => <ChartSkeleton /> });
 
 export default function DashboardPage() {
   return (
